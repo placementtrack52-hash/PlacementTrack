@@ -53,6 +53,7 @@ import ResumeCheckerPage from './pages/ResumeCheckerPage'
 import DreamRoadmapPage from './pages/DreamRoadmapPage'
 
 const DashboardPage = lazy(() => import('./pages/DashboardPage'))
+const PlacementGptPage = lazy(() => import('./pages/PlacementGptPage'))
 import PlacementNotesPage from './pages/PlacementNotesPage'
 import PlacementNotesLearnPage from './pages/PlacementNotesLearnPage'
 import InterviewCoachPage from './pages/InterviewCoachPage'
@@ -163,6 +164,16 @@ const AppContent = () => {
         element={<ProtectedRoute><PlacementNotesLearnPage /></ProtectedRoute>}
       />
       <Route path="/interview-coach" element={<ProtectedRoute><InterviewCoachPage /></ProtectedRoute>} />
+      <Route
+        path="/placement-gpt"
+        element={
+          <ProtectedRoute>
+            <Suspense fallback={<LoadingScreen label="Loading Placement GPT..." />}>
+              <PlacementGptPage />
+            </Suspense>
+          </ProtectedRoute>
+        }
+      />
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
     <FeedbackWidget />

@@ -181,3 +181,34 @@ export const resumeApi = {
   },
   analyzeDemo: () => apiRequest('/resume/demo'),
 }
+
+export const placementGptApi = {
+  listConversations: (query = '') => {
+    const qs = query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ''
+    return apiRequest(`/placement-gpt/conversations${qs}`)
+  },
+  createConversation: (title = 'New Chat') =>
+    apiRequest('/placement-gpt/conversations', {
+      method: 'POST',
+      body: JSON.stringify({ title }),
+    }),
+  getConversation: (id) =>
+    apiRequest(`/placement-gpt/conversations/${encodeURIComponent(id)}`),
+  renameConversation: (id, title) =>
+    apiRequest(`/placement-gpt/conversations/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ title }),
+    }),
+  deleteConversation: (id) =>
+    apiRequest(`/placement-gpt/conversations/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
+  saveMessage: (conversationId, payload) =>
+    apiRequest(
+      `/placement-gpt/conversations/${encodeURIComponent(conversationId)}/messages`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+}

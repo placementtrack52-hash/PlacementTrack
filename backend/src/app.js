@@ -10,6 +10,7 @@ import userRoutes from './routes/userRoutes.js'
 import feedbackRoutes from './routes/feedbackRoutes.js'
 import pyqRoutes from './routes/pyqRoutes.js'
 import resumeRoutes from './routes/resumeRoutes.js'
+import placementGptRoutes from './routes/placementGptRoutes.js'
 import { isAllowedOrigin } from './config/clientOrigins.js'
 
 const app = express()
@@ -45,5 +46,6 @@ app.use('/api/user', userRoutes)
 app.use('/api/feedback', feedbackRoutes)
 app.use('/api/pyq', pyqRoutes)
 app.use('/api/resume', resumeRoutes)
+app.use('/api/placement-gpt', placementGptRoutes)
 
 export default app

@@ -603,7 +603,29 @@ const DashboardPage = () => {
             AI tools and resources to ace your interview and land your dream job.
           </p>
         </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {/* Placement GPT */}
+          <button
+            onClick={() => navigate('/placement-gpt')}
+            className="group relative flex flex-col overflow-hidden rounded-2xl border border-blue-200/50 bg-gradient-to-br from-blue-50 via-indigo-50 to-white p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:border-blue-300 dark:border-blue-900/40 dark:bg-gradient-to-br dark:from-blue-950/40 dark:via-indigo-950/30 dark:to-[#0f1b2d] dark:hover:border-blue-800/60 text-left"
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-300/0 via-transparent to-indigo-400/0 opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
+            <div className="relative flex flex-col h-full">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-200/70 dark:bg-blue-800/50 text-xl">
+                ✨
+              </span>
+              <h3 className="mt-3 text-base font-bold text-ink dark:text-white">
+                Placement GPT
+              </h3>
+              <p className="mt-1.5 text-xs text-slate dark:text-slate-400 leading-relaxed flex-1">
+                Your personal AI placement mentor with saved chat history (BYOK)
+              </p>
+              <span className="mt-4 inline-flex rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white transition-all duration-200 group-hover:bg-blue-700 w-full justify-center">
+                Open Chat
+              </span>
+            </div>
+          </button>
+
           {/* AI Interview Coach */}
           <button
             onClick={() => navigate('/interview-coach')}
