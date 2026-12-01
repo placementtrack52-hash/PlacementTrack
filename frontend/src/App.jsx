@@ -41,6 +41,7 @@ import LastMinuteTopicPage from './pages/LastMinuteTopicPage'
 import BadgesPage from './pages/BadgesPage'
 import { companyProgressApi } from './services/api'
 import FeedbackWidget from './components/FeedbackWidget'
+import PlacementGptFloatingButton from './features/placementGpt/components/PlacementGptFloatingButton'
 import AdminFeedbackDashboard from './pages/AdminFeedbackDashboard'
 import CompanyPYQPage from './pages/CompanyPYQPage'
 import CompanyPYQDetailPage from './pages/CompanyPYQDetailPage'
@@ -176,6 +177,7 @@ const AppContent = () => {
       />
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
+    <PlacementGptFloatingButton />
     <FeedbackWidget />
     </>
   )

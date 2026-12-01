@@ -11,7 +11,6 @@ const navItems = [
   { to: '/subjects', label: 'Subjects' },
   { to: '/subjects/code', label: 'Code Learning' },
   { to: '/challenge', label: 'Daily Challenge' },
-  { to: '/placement-gpt', label: 'Placement GPT' },
 ]
 
 const PageShell = ({ title, subtitle, actions, children }) => {
